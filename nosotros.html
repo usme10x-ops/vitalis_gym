@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Historia, misión, visión, objetivos y equipo de coaches de Vitalis Club.">
+  <meta name="theme-color" content="#0E0D0C">
+  <title>Sobre nosotros | Vitalis Club</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografías (Google Fonts) e íconos (Material Icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Framework: Materialize CSS 1.0.0 (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+  <!-- Estilos propios: van después del framework para poder personalizarlo -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Activa las animaciones de aparición solo si JavaScript está disponible -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="pagina-nosotros">
+
+<!-- ===================== ENCABEZADO: barra promocional + navbar ===================== -->
+<header class="site-header" id="top">
+  <div class="promo-bar" id="promo-bar">
+    <div class="container promo-inner">
+      <span class="promo-tag">Membresía fundadora</span>
+      <span class="promo-text">Inscripción <strong>sin costo</strong> y una sesión privada de cortesía</span>
+      <span class="promo-countdown" id="promo-countdown" aria-live="off">00d 00h 00m 00s</span>
+      <a href="productos.html#membresias" class="btn btn-small promo-btn">Ver planes</a>
+      <button type="button" class="promo-close" id="promo-close" aria-label="Cerrar promoción"><i class="material-icons">close</i></button>
+    </div>
+  </div>
+
+  <nav class="nav-vitalis" aria-label="Navegación principal">
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo" aria-label="Vitalis Club, ir al inicio"><img src="img/logo.svg" alt="Vitalis Club"></a>
+      <a href="#" data-target="menu-movil" class="sidenav-trigger" aria-label="Abrir menú"><i class="material-icons">menu</i></a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="index.html">Inicio</a></li>
+        <li class="active"><a href="nosotros.html" aria-current="page">Sobre nosotros</a></li>
+        <li><a href="productos.html">Productos y servicios</a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+        <li><a class="dropdown-trigger" href="#!" data-target="dd-sitios">Sitios de interés<i class="material-icons right">arrow_drop_down</i></a></li>
+        <li data-auth="out"><a class="btn btn-login modal-trigger waves-effect waves-light" href="#modal-login"><i class="material-icons left">person_outline</i>Iniciar sesión</a></li>
+        <li data-auth="in"><a class="btn btn-login waves-effect waves-light" href="index.html#panel"><i class="material-icons left">dashboard</i><span class="js-usuario">Mi panel</span></a></li>
+        <li data-auth="in"><a href="#!" class="icon-link js-logout tooltipped" data-position="bottom" data-tooltip="Cerrar sesión" aria-label="Cerrar sesión"><i class="material-icons">logout</i></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- Contenido del menú desplegable "Sitios de interés" (Dropdown) -->
+<ul id="dd-sitios" class="dropdown-content dd-vitalis">
+  <li><a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer"><i class="material-icons">public</i><span>OMS · Actividad física<small>who.int</small></span></a></li>
+  <li><a href="https://www.mindeporte.gov.co" target="_blank" rel="noopener noreferrer"><i class="material-icons">flag</i><span>Ministerio del Deporte de Colombia<small>mindeporte.gov.co</small></span></a></li>
+  <li><a href="https://www.acsm.org" target="_blank" rel="noopener noreferrer"><i class="material-icons">science</i><span>American College of Sports Medicine<small>acsm.org</small></span></a></li>
+  
+</ul>
+
+<!-- Menú lateral para celulares (Sidenav) -->
+<ul class="sidenav sidenav-vitalis" id="menu-movil">
+  <li class="sidenav-head"><img src="img/logo.svg" alt="Vitalis Club"><span>Club de bienestar</span></li>
+  <li><a href="index.html" class="sidenav-close"><i class="material-icons">home</i>Inicio</a></li>
+  <li class="active"><a href="nosotros.html" class="sidenav-close"><i class="material-icons">groups</i>Sobre nosotros</a></li>
+  <li><a href="productos.html" class="sidenav-close"><i class="material-icons">fitness_center</i>Productos y servicios</a></li>
+  <li><a href="contacto.html" class="sidenav-close"><i class="material-icons">mail_outline</i>Contáctanos</a></li>
+  <li><div class="divider"></div></li>
+  <li data-auth="out"><a href="#modal-login" class="modal-trigger sidenav-close"><i class="material-icons">login</i>Iniciar sesión</a></li>
+  <li data-auth="out"><a href="registro.html" class="sidenav-close"><i class="material-icons">person_add</i>Registrarse</a></li>
+  <li data-auth="in"><a href="index.html#panel" class="sidenav-close"><i class="material-icons">dashboard</i>Mi panel</a></li>
+  <li data-auth="in"><a href="#!" class="js-logout sidenav-close"><i class="material-icons">logout</i>Cerrar sesión</a></li>
+  <li><div class="divider"></div></li>
+  <li><a class="subheader">Sitios de interés</a></li>
+  <li><a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer"><i class="material-icons">open_in_new</i>OMS · Actividad física</a></li>
+  <li><a href="https://www.mindeporte.gov.co" target="_blank" rel="noopener noreferrer"><i class="material-icons">open_in_new</i>Ministerio del Deporte de Colombia</a></li>
+  <li><a href="https://www.acsm.org" target="_blank" rel="noopener noreferrer"><i class="material-icons">open_in_new</i>American College of Sports Medicine</a></li>
+  
+</ul>
+
+<main id="contenido">
+
+  <!-- Banner de la página -->
+  <section class="page-hero">
+    <img class="page-hero-img" src="img/header-nosotros.jpg" alt="" aria-hidden="true">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html" class="breadcrumb">Inicio</a>
+        <span class="breadcrumb">Sobre nosotros</span>
+      </div>
+      <h1 class="display">El arte de <span class="serif">vivir bien</span></h1>
+      <p class="lead">Somos un club de bienestar colombiano que une entrenamiento, recuperación y diseño en espacios pensados para inspirarte.</p>
+    </div>
+  </section>
+
+  <!-- Historia -->
+  <section id="historia" class="section section-light">
+    <div class="container">
+      <div class="row valign-row">
+        <div class="col s12 l6 reveal">
+          <span class="eyebrow eyebrow-dark">Nuestra historia</span>
+          <h2 class="section-title">De un estudio a <span class="serif">cinco</span> clubes</h2>
+          <p class="lead-sm">Vitalis nació en 2015 en el Chicó, Bogotá. Daniel Herrera y Laura Méndez querían un lugar donde el entrenamiento serio y el cuidado del cuerpo convivieran: luz natural, materiales nobles, coaches que acompañan de verdad y tiempo para recuperarse.</p>
+          <p>El nombre viene del latín <em>vitalis</em>, «de la vida». Así entendemos el bienestar: no como una meta de temporada, sino como una forma de vivir que se construye día a día.</p>
+        </div>
+        <div class="col s12 l6 reveal">
+          <img class="materialboxed responsive-img rounded-img" src="img/historia.jpg" data-caption="Sala de fuerza del club Chicó" alt="Sala de fuerza con lámparas colgantes, bancos y mancuernas frente a ventanales">
+        </div>
+      </div>
+
+      <!-- Línea de tiempo -->
+      <div class="timeline">
+        <div class="hito reveal">
+          <span class="hito-anio">2015</span>
+          <h3>El primer club</h3>
+          <p>Abrimos en el Chicó, Bogotá, con una sala de fuerza, un estudio de yoga y 120 miembros fundadores.</p>
+        </div>
+        <div class="hito reveal">
+          <span class="hito-anio">2017</span>
+          <h3>Vitalis Academy</h3>
+          <p>Creamos nuestro programa de formación para que todos los coaches trabajen con un mismo estándar.</p>
+        </div>
+        <div class="hito reveal">
+          <span class="hito-anio">2019</span>
+          <h3>Agua y calor</h3>
+          <p>Inauguramos la primera piscina climatizada y el circuito de sauna y recuperación.</p>
+        </div>
+        <div class="hito reveal">
+          <span class="hito-anio">2021</span>
+          <h3>Medellín</h3>
+          <p>Llegamos a El Poblado con un club de dos pisos, terraza y área de combate.</p>
+        </div>
+        <div class="hito reveal">
+          <span class="hito-anio">2023</span>
+          <h3>Vitalis Scan</h3>
+          <p>Lanzamos la evaluación inicial con métricas de fuerza, movilidad y composición corporal.</p>
+        </div>
+        <div class="hito reveal">
+          <span class="hito-anio">2026</span>
+          <h3>Cinco clubes</h3>
+          <p>Hoy somos cinco clubes en Bogotá, Medellín y Cali, con más de 6.000 miembros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misión y visión -->
+  <section id="mision" class="section section-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Lo que nos mueve</span>
+        <h2 class="section-title">Misión y <span class="serif">visión</span></h2>
+      </div>
+      <div class="row equal">
+        <div class="col s12 m6">
+          <div class="mv-card reveal" data-marca="Misión">
+            <i class="material-icons">flag</i>
+            <h3>Misión</h3>
+            <p>Ayudar a cada persona a vivir con más energía y equilibrio, con entrenamiento guiado por coaches certificados, recuperación integral y espacios diseñados para inspirar.</p>
+          </div>
+        </div>
+        <div class="col s12 m6">
+          <div class="mv-card mv-card-accent reveal" data-marca="Visión">
+            <i class="material-icons">visibility</i>
+            <h3>Visión</h3>
+            <p>Ser en 2030 el club de bienestar de referencia en Latinoamérica por sus resultados medibles, su hospitalidad y su diseño, con presencia en diez ciudades.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objetivos -->
+  <section id="objetivos" class="section section-light">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 l4 reveal">
+          <span class="eyebrow eyebrow-dark">Objetivos</span>
+          <h2 class="section-title">Lo que nos <span class="serif">proponemos</span></h2>
+          <p class="lead-sm">Seis compromisos que guían cada decisión, desde el diseño de un club hasta la forma en que un coach corrige una sentadilla.</p>
+        </div>
+        <div class="col s12 l8">
+          <ul class="collection objetivos reveal">
+            <li class="collection-item avatar">
+              <i class="material-icons circle">assessment</i>
+              <span class="title">Personalizar cada plan</span>
+              <p>Diseñar el entrenamiento a partir de una evaluación inicial y revisarlo cada seis semanas.</p>
+              <span class="secondary-content">01</span>
+            </li>
+            <li class="collection-item avatar">
+              <i class="material-icons circle">school</i>
+              <span class="title">Formar a los mejores coaches</span>
+              <p>Certificar a todo el equipo en Vitalis Academy y actualizarlo cada año.</p>
+              <span class="secondary-content">02</span>
+            </li>
+            <li class="collection-item avatar">
+              <i class="material-icons circle">show_chart</i>
+              <span class="title">Medir el progreso</span>
+              <p>Entregar a cada miembro datos claros de fuerza, movilidad y composición corporal.</p>
+              <span class="secondary-content">03</span>
+            </li>
+            <li class="collection-item avatar">
+              <i class="material-icons circle">spa</i>
+              <span class="title">Cuidar la recuperación</span>
+              <p>Integrar descanso, nutrición, piscina y sauna en cada plan, no solo el ejercicio.</p>
+              <span class="secondary-content">04</span>
+            </li>
+            <li class="collection-item avatar">
+              <i class="material-icons circle">diversity_3</i>
+              <span class="title">Construir comunidad</span>
+              <p>Organizar eventos, retos y encuentros privados que unan a los miembros.</p>
+              <span class="secondary-content">05</span>
+            </li>
+            <li class="collection-item avatar">
+              <i class="material-icons circle">accessibility_new</i>
+              <span class="title">Bienestar para todos</span>
+              <p>Ofrecer espacios seguros, accesibles e inclusivos para cualquier edad y nivel.</p>
+              <span class="secondary-content">06</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores y equipo -->
+  <section id="equipo" class="section section-dark">
+    <div class="container">
+      <div class="section-head center-align reveal">
+        <span class="eyebrow">Nuestro equipo</span>
+        <h2 class="section-title">Coaches que te conocen <span class="serif">por&nbsp;tu&nbsp;nombre</span></h2>
+        <p class="lead-sm">Toca la tarjeta de cada coach para conocer su perfil y su horario.</p>
+      </div>
+      <div class="valores center-align reveal">
+        <div class="chip chip-vitalis"><i class="material-icons">verified</i>Excelencia</div>
+        <div class="chip chip-vitalis"><i class="material-icons">favorite</i>Respeto</div>
+        <div class="chip chip-vitalis"><i class="material-icons">self_improvement</i>Equilibrio</div>
+        <div class="chip chip-vitalis"><i class="material-icons">diversity_3</i>Comunidad</div>
+        <div class="chip chip-vitalis"><i class="material-icons">spa</i>Bienestar</div>
+        <div class="chip chip-vitalis"><i class="material-icons">auto_awesome</i>Diseño</div>
+      </div>
+      <div class="row equal">
+        <div class="col s12 m6 l4">
+          <div class="card coach-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/avatar-daniel.svg" alt="Ilustración de Daniel Herrera" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Daniel Herrera<i class="material-icons right">more_vert</i></span>
+              <p class="coach-role">Cofundador · Fuerza y biomecánica</p>
+              <span class="nivel nivel-master">Master Coach</span>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Daniel Herrera<i class="material-icons right">close</i></span>
+              <p>Profesional en Ciencias del Deporte con 14 años de experiencia. Dirige Vitalis Academy y forma a los nuevos coaches.</p>
+              <p class="coach-meta"><i class="material-icons">schedule</i>Lun a vie · 6:00–13:00</p>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card coach-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/avatar-laura.svg" alt="Ilustración de Laura Méndez" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Laura Méndez<i class="material-icons right">more_vert</i></span>
+              <p class="coach-role">Cofundadora · Entrenamiento personal</p>
+              <span class="nivel nivel-master">Master Coach</span>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Laura Méndez<i class="material-icons right">close</i></span>
+              <p>Fisioterapeuta y entrenadora certificada. Diseñó Vitalis Scan y lidera el programa de entrenamiento personal.</p>
+              <p class="coach-meta"><i class="material-icons">schedule</i>Lun a sáb · 7:00–14:00</p>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card coach-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/avatar-andres.svg" alt="Ilustración de Andrés Rojas" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Andrés Rojas<i class="material-icons right">more_vert</i></span>
+              <p class="coach-role">Boxeo y acondicionamiento</p>
+              <span class="nivel">Coach Élite</span>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Andrés Rojas<i class="material-icons right">close</i></span>
+              <p>Exboxeador amateur y entrenador de combate. Sus clases de boxeo son las más reservadas de la semana.</p>
+              <p class="coach-meta"><i class="material-icons">schedule</i>Lun a vie 16:00–21:00 · sáb 9:00–13:00</p>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card coach-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/avatar-valentina.svg" alt="Ilustración de Valentina Gómez" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Valentina Gómez<i class="material-icons right">more_vert</i></span>
+              <p class="coach-role">Nutrición deportiva</p>
+              <span class="nivel">Coach Élite</span>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Valentina Gómez<i class="material-icons right">close</i></span>
+              <p>Nutricionista dietista especializada en recomposición corporal y hábitos sostenibles.</p>
+              <p class="coach-meta"><i class="material-icons">schedule</i>Mar a sáb · 8:00–15:00</p>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card coach-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/avatar-camila.svg" alt="Ilustración de Camila Ortiz" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Camila Ortiz<i class="material-icons right">more_vert</i></span>
+              <p class="coach-role">Yoga, movilidad y respiración</p>
+              <span class="nivel">Coach Senior</span>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Camila Ortiz<i class="material-icons right">close</i></span>
+              <p>Instructora de yoga certificada. Acompaña la recuperación y la movilidad de atletas y principiantes.</p>
+              <p class="coach-meta"><i class="material-icons">schedule</i>Lun a sáb · 6:00–11:00</p>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card coach-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/avatar-santiago.svg" alt="Ilustración de Santiago Pérez" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Santiago Pérez<i class="material-icons right">more_vert</i></span>
+              <p class="coach-role">Natación, HIIT y resistencia</p>
+              <span class="nivel">Coach Senior</span>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Santiago Pérez<i class="material-icons right">close</i></span>
+              <p>Licenciado en Educación Física y exnadador de competencia. Especialista en resistencia y entrenamiento metabólico.</p>
+              <p class="coach-meta"><i class="material-icons">schedule</i>Lun a vie · 6:00–9:00 y 17:00–21:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parallax final -->
+  <div class="parallax-container parallax-quote">
+    <div class="parallax"><img src="img/parallax-2.jpg" alt="Sala de remo con remoergómetros, ring de boxeo y sacos al fondo"></div>
+    <div class="parallax-content container">
+      <p class="quote">El bienestar no es un destino.<br><span class="serif">Es una forma de vivir.</span></p>
+      <a href="productos.html" class="btn-large btn-vitalis waves-effect waves-light">Ver productos y servicios</a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===================== PIE DE PÁGINA ===================== -->
+<footer class="page-footer footer-vitalis">
+  <div class="container">
+    <div class="row">
+      <div class="col s12 l4">
+        <img class="footer-logo" src="img/logo.svg" alt="Vitalis Club">
+        <p>Club de bienestar con entrenamiento personal, clases de autor, piscina, sauna y una comunidad que comparte tu ritmo.</p>
+        <div class="social">
+          <a href="#!" class="tooltipped" data-tooltip="Instagram" aria-label="Instagram"><i class="material-icons">photo_camera</i></a>
+          <a href="#!" class="tooltipped" data-tooltip="YouTube" aria-label="YouTube"><i class="material-icons">smart_display</i></a>
+          <a href="#!" class="tooltipped" data-tooltip="Playlist en Spotify" aria-label="Spotify"><i class="material-icons">headphones</i></a>
+          <a href="#!" class="tooltipped" data-tooltip="WhatsApp" aria-label="WhatsApp"><i class="material-icons">chat</i></a>
+        </div>
+      </div>
+      <div class="col s6 l2">
+        <h4>Explora</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Sobre nosotros</a></li>
+          <li><a href="productos.html">Productos y servicios</a></li>
+          <li><a href="contacto.html">Contáctanos</a></li>
+          <li><a href="registro.html">Registro</a></li>
+        </ul>
+      </div>
+      <div class="col s6 l3">
+        <h4>Sitios de interés</h4>
+        <ul>
+          <li><a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer">OMS · Actividad física</a></li>
+          <li><a href="https://www.mindeporte.gov.co" target="_blank" rel="noopener noreferrer">Ministerio del Deporte de Colombia</a></li>
+          <li><a href="https://www.acsm.org" target="_blank" rel="noopener noreferrer">American College of Sports Medicine</a></li>
+          
+        </ul>
+      </div>
+      <div class="col s12 l3">
+        <h4>Contacto</h4>
+        <ul class="footer-contacto">
+          <li><i class="material-icons">location_on</i><span>Calle 94 # 11-20, Chicó, Bogotá</span></li>
+          <li><i class="material-icons">call</i><span>+57 601 555 0190</span></li>
+          <li><i class="material-icons">mail_outline</i><span>concierge@vitalisclub.co</span></li>
+          <li><i class="material-icons">schedule</i><span>Lun a vie 5:00–22:00<br>Sáb y dom 7:00–19:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    <div class="container">
+      <span>© <span id="anio">2026</span> Vitalis Club · Proyecto académico: marca, datos y precios ficticios. Fotografías: Pexels.</span>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón de acción flotante (Floating Action Button) -->
+<div class="fixed-action-btn">
+  <a class="btn-floating btn-large fab-vitalis" aria-label="Acciones rápidas"><i class="large material-icons">spa</i></a>
+  <ul>
+    <li><a class="btn-floating tooltipped" data-position="left" data-tooltip="Volver arriba" href="#top" aria-label="Volver arriba"><i class="material-icons">arrow_upward</i></a></li>
+    <li><a class="btn-floating tooltipped" data-position="left" data-tooltip="Agendar sesión de cortesía" href="contacto.html?motivo=clase#formulario" aria-label="Agendar sesión"><i class="material-icons">event</i></a></li>
+    <li><a class="btn-floating tooltipped" data-position="left" data-tooltip="Escríbenos" href="contacto.html#formulario" aria-label="Escríbenos"><i class="material-icons">mail</i></a></li>
+  </ul>
+</div>
+
+<!-- ===================== MODAL: INICIO DE SESIÓN ===================== -->
+<div id="modal-login" class="modal modal-vitalis" role="dialog" aria-labelledby="titulo-login">
+  <div class="modal-content">
+    <div class="row modal-grid">
+      <div class="col m5 modal-side">
+        <img src="img/login.jpg" alt="" aria-hidden="true">
+        <div class="modal-side-text">
+          <h3>Bienvenido de vuelta</h3>
+          <p>Ingresa para ver el listado de miembros y gestionar los registros.</p>
+        </div>
+      </div>
+      <div class="col s12 m7 modal-form">
+        <h4 id="titulo-login">Iniciar sesión</h4>
+        <p class="muted">Usa tu usuario o correo y tu contraseña.</p>
+
+        <form id="form-login" novalidate>
+          <div class="input-field">
+            <i class="material-icons prefix">person_outline</i>
+            <input id="login-usuario" type="text" autocomplete="username" required>
+            <label for="login-usuario">Usuario o correo</label>
+            <span class="helper-text" data-error=""></span>
+          </div>
+          <div class="input-field con-toggle">
+            <i class="material-icons prefix">lock_outline</i>
+            <input id="login-password" type="password" autocomplete="current-password" required>
+            <label for="login-password">Contraseña</label>
+            <button type="button" class="toggle-pass" data-target="login-password" aria-label="Mostrar contraseña"><i class="material-icons">visibility</i></button>
+            <span class="helper-text" data-error=""></span>
+          </div>
+          <p>
+            <label>
+              <input type="checkbox" class="filled-in" id="login-recordar">
+              <span>Recordarme en este equipo</span>
+            </label>
+          </p>
+          <div class="progress hide" id="login-progress"><div class="indeterminate"></div></div>
+          <div class="form-alert" id="login-alert" role="alert"></div>
+          <button type="submit" class="btn-large btn-vitalis btn-block waves-effect waves-light">Ingresar</button>
+        </form>
+
+        <div class="demo-cred"><i class="material-icons">info_outline</i><span>Usuario de prueba: <strong>admin</strong> · Contraseña: <strong>Vitalis2026*</strong></span></div>
+        <p class="login-links">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+      </div>
+    </div>
+  </div>
+  <a href="#!" class="modal-close modal-x" aria-label="Cerrar"><i class="material-icons">close</i></a>
+</div>
+
+<!-- JavaScript del framework (Materialize 1.0.0, no necesita jQuery) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<!-- Lógica propia del sitio -->
+<script src="js/funciones.js"></script>
+</body>
+</html>

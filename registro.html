@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crea tu cuenta de Vitalis Club para acceder al panel de miembros.">
+  <meta name="theme-color" content="#0E0D0C">
+  <title>Registro | Vitalis Club</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografías (Google Fonts) e íconos (Material Icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Framework: Materialize CSS 1.0.0 (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+  <!-- Estilos propios: van después del framework para poder personalizarlo -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Activa las animaciones de aparición solo si JavaScript está disponible -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="pagina-registro">
+
+<!-- ===================== ENCABEZADO: barra promocional + navbar ===================== -->
+<header class="site-header" id="top">
+  <div class="promo-bar" id="promo-bar">
+    <div class="container promo-inner">
+      <span class="promo-tag">Membresía fundadora</span>
+      <span class="promo-text">Inscripción <strong>sin costo</strong> y una sesión privada de cortesía</span>
+      <span class="promo-countdown" id="promo-countdown" aria-live="off">00d 00h 00m 00s</span>
+      <a href="productos.html#membresias" class="btn btn-small promo-btn">Ver planes</a>
+      <button type="button" class="promo-close" id="promo-close" aria-label="Cerrar promoción"><i class="material-icons">close</i></button>
+    </div>
+  </div>
+
+  <nav class="nav-vitalis" aria-label="Navegación principal">
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo" aria-label="Vitalis Club, ir al inicio"><img src="img/logo.svg" alt="Vitalis Club"></a>
+      <a href="#" data-target="menu-movil" class="sidenav-trigger" aria-label="Abrir menú"><i class="material-icons">menu</i></a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Sobre nosotros</a></li>
+        <li><a href="productos.html">Productos y servicios</a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+        <li><a class="dropdown-trigger" href="#!" data-target="dd-sitios">Sitios de interés<i class="material-icons right">arrow_drop_down</i></a></li>
+        <li data-auth="out"><a class="btn btn-login modal-trigger waves-effect waves-light" href="#modal-login"><i class="material-icons left">person_outline</i>Iniciar sesión</a></li>
+        <li data-auth="in"><a class="btn btn-login waves-effect waves-light" href="index.html#panel"><i class="material-icons left">dashboard</i><span class="js-usuario">Mi panel</span></a></li>
+        <li data-auth="in"><a href="#!" class="icon-link js-logout tooltipped" data-position="bottom" data-tooltip="Cerrar sesión" aria-label="Cerrar sesión"><i class="material-icons">logout</i></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- Contenido del menú desplegable "Sitios de interés" (Dropdown) -->
+<ul id="dd-sitios" class="dropdown-content dd-vitalis">
+  <li><a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer"><i class="material-icons">public</i><span>OMS · Actividad física<small>who.int</small></span></a></li>
+  <li><a href="https://www.mindeporte.gov.co" target="_blank" rel="noopener noreferrer"><i class="material-icons">flag</i><span>Ministerio del Deporte de Colombia<small>mindeporte.gov.co</small></span></a></li>
+  <li><a href="https://www.acsm.org" target="_blank" rel="noopener noreferrer"><i class="material-icons">science</i><span>American College of Sports Medicine<small>acsm.org</small></span></a></li>
+  
+</ul>
+
+<!-- Menú lateral para celulares (Sidenav) -->
+<ul class="sidenav sidenav-vitalis" id="menu-movil">
+  <li class="sidenav-head"><img src="img/logo.svg" alt="Vitalis Club"><span>Club de bienestar</span></li>
+  <li><a href="index.html" class="sidenav-close"><i class="material-icons">home</i>Inicio</a></li>
+  <li><a href="nosotros.html" class="sidenav-close"><i class="material-icons">groups</i>Sobre nosotros</a></li>
+  <li><a href="productos.html" class="sidenav-close"><i class="material-icons">fitness_center</i>Productos y servicios</a></li>
+  <li><a href="contacto.html" class="sidenav-close"><i class="material-icons">mail_outline</i>Contáctanos</a></li>
+  <li><div class="divider"></div></li>
+  <li data-auth="out"><a href="#modal-login" class="modal-trigger sidenav-close"><i class="material-icons">login</i>Iniciar sesión</a></li>
+  <li data-auth="out"><a href="registro.html" class="sidenav-close"><i class="material-icons">person_add</i>Registrarse</a></li>
+  <li data-auth="in"><a href="index.html#panel" class="sidenav-close"><i class="material-icons">dashboard</i>Mi panel</a></li>
+  <li data-auth="in"><a href="#!" class="js-logout sidenav-close"><i class="material-icons">logout</i>Cerrar sesión</a></li>
+  <li><div class="divider"></div></li>
+  <li><a class="subheader">Sitios de interés</a></li>
+  <li><a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer"><i class="material-icons">open_in_new</i>OMS · Actividad física</a></li>
+  <li><a href="https://www.mindeporte.gov.co" target="_blank" rel="noopener noreferrer"><i class="material-icons">open_in_new</i>Ministerio del Deporte de Colombia</a></li>
+  <li><a href="https://www.acsm.org" target="_blank" rel="noopener noreferrer"><i class="material-icons">open_in_new</i>American College of Sports Medicine</a></li>
+  
+</ul>
+
+<main id="contenido">
+
+  <!-- Banner de la página -->
+  <section class="page-hero compacto">
+    <img class="page-hero-img" src="img/header-registro.jpg" alt="" aria-hidden="true">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html" class="breadcrumb">Inicio</a>
+        <span class="breadcrumb">Registro</span>
+      </div>
+      <h1 class="display">Crea tu <span class="serif">cuenta</span></h1>
+      <p class="lead">Regístrate para acceder al panel de miembros, reservar clases y seguir tu progreso.</p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 l5">
+          <div class="registro-aside reveal">
+            <span class="eyebrow eyebrow-dark">Beneficios</span>
+            <h2 class="section-title">Tu cuenta <span class="serif">Vitalis</span></h2>
+            <ul class="check-list">
+              <li><i class="material-icons">check_circle</i>Accede al panel con el listado de miembros.</li>
+              <li><i class="material-icons">check_circle</i>Reserva clases y sesiones de entrenamiento personal.</li>
+              <li><i class="material-icons">check_circle</i>Sigue tus métricas de Vitalis Scan.</li>
+              <li><i class="material-icons">check_circle</i>Recibe invitaciones a eventos privados del club.</li>
+            </ul>
+            <img class="responsive-img rounded-img hide-on-med-and-down" src="img/login.jpg" alt="Saco de boxeo negro en un espacio con luz tenue" loading="lazy">
+          </div>
+        </div>
+
+        <div class="col s12 l7">
+          <div class="card form-card reveal">
+            <div class="card-content">
+              <span class="card-title">Formulario de registro</span>
+              <p class="muted">Todos los campos con * son obligatorios.</p>
+
+              <form id="form-registro" novalidate>
+                <div class="row">
+                  <div class="input-field col s12">
+                    <i class="material-icons prefix">badge</i>
+                    <input id="registro-nombre" type="text" autocomplete="name" maxlength="60" required>
+                    <label for="registro-nombre">Nombre completo *</label>
+                    <span class="helper-text" data-error="">Nombre y apellido</span>
+                  </div>
+
+                  <div class="input-field col s12 m4">
+                    <select id="registro-tipo" required>
+                      <option value="" disabled selected>Elige</option>
+                      <option value="CC">Cédula de ciudadanía</option>
+                      <option value="TI">Tarjeta de identidad</option>
+                      <option value="CE">Cédula de extranjería</option>
+                      <option value="PA">Pasaporte</option>
+                    </select>
+                    <label>Tipo de documento *</label>
+                  </div>
+                  <div class="input-field col s12 m8">
+                    <i class="material-icons prefix">credit_card</i>
+                    <input id="registro-documento" type="text" inputmode="numeric" maxlength="14" required>
+                    <label for="registro-documento">Documento de identificación *</label>
+                    <span class="helper-text" data-error="">Sin puntos ni espacios</span>
+                  </div>
+
+                  <div class="input-field col s12">
+                    <i class="material-icons prefix">mail_outline</i>
+                    <input id="registro-correo" type="email" autocomplete="email" required>
+                    <label for="registro-correo">Correo electrónico *</label>
+                    <span class="helper-text" data-error=""></span>
+                  </div>
+
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix">alternate_email</i>
+                    <input id="registro-usuario" type="text" autocomplete="username" maxlength="20" required>
+                    <label for="registro-usuario">Usuario *</label>
+                    <span class="helper-text" data-error="">Minúsculas, números, punto o guion bajo</span>
+                  </div>
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix">cake</i>
+                    <input id="registro-nacimiento" type="text" class="datepicker" readonly>
+                    <label for="registro-nacimiento">Fecha de nacimiento</label>
+                    <span class="helper-text" data-error="">Opcional</span>
+                  </div>
+
+                  <div class="input-field col s12 m6 con-toggle">
+                    <i class="material-icons prefix">lock_outline</i>
+                    <input id="registro-password" type="password" autocomplete="new-password" required>
+                    <label for="registro-password">Contraseña *</label>
+                    <button type="button" class="toggle-pass" data-target="registro-password" aria-label="Mostrar contraseña"><i class="material-icons">visibility</i></button>
+                    <span class="helper-text" data-error=""></span>
+                  </div>
+                  <div class="input-field col s12 m6 con-toggle">
+                    <i class="material-icons prefix">lock_reset</i>
+                    <input id="registro-confirmar" type="password" autocomplete="new-password" required>
+                    <label for="registro-confirmar">Confirmar contraseña *</label>
+                    <button type="button" class="toggle-pass" data-target="registro-confirmar" aria-label="Mostrar contraseña"><i class="material-icons">visibility</i></button>
+                    <span class="helper-text" data-error=""></span>
+                  </div>
+
+                  <div class="col s12">
+                    <div class="fuerza" aria-hidden="true"><span id="fuerza-barra"></span></div>
+                    <span class="fuerza-texto" id="fuerza-texto" aria-live="polite">Seguridad: escribe una contraseña</span>
+                    <ul class="requisitos">
+                      <li data-regla="largo"><i class="material-icons">radio_button_unchecked</i>Mínimo 8 caracteres</li>
+                      <li data-regla="mayuscula"><i class="material-icons">radio_button_unchecked</i>Una letra mayúscula</li>
+                      <li data-regla="minuscula"><i class="material-icons">radio_button_unchecked</i>Una letra minúscula</li>
+                      <li data-regla="numero"><i class="material-icons">radio_button_unchecked</i>Un número</li>
+                      <li data-regla="simbolo"><i class="material-icons">radio_button_unchecked</i>Un símbolo (! @ # * …)</li>
+                    </ul>
+                  </div>
+
+                  <div class="input-field col s12">
+                    <select id="registro-plan">
+                      <option value="" disabled selected>Aún no lo sé</option>
+                      <option value="Esencial">Esencial · $219.000/mes</option>
+                      <option value="Signature">Signature · $339.000/mes</option>
+                      <option value="Privé">Privé · $589.000/mes</option>
+                    </select>
+                    <label>Plan de interés</label>
+                  </div>
+
+                  <div class="col s12 campo-check">
+                    <label>
+                      <input type="checkbox" class="filled-in" id="registro-terminos">
+                      <span>Acepto los términos del servicio y la política de tratamiento de datos. *</span>
+                    </label>
+                    <span class="check-error" id="error-registro-terminos"></span>
+                  </div>
+
+                  <div class="col s12 form-actions">
+                    <button type="submit" class="btn-large btn-vitalis waves-effect waves-light"><i class="material-icons right">how_to_reg</i>Crear cuenta</button>
+                    <a href="#modal-login" class="btn-flat modal-trigger waves-effect">Ya tengo cuenta</a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== PIE DE PÁGINA ===================== -->
+<footer class="page-footer footer-vitalis">
+  <div class="container">
+    <div class="row">
+      <div class="col s12 l4">
+        <img class="footer-logo" src="img/logo.svg" alt="Vitalis Club">
+        <p>Club de bienestar con entrenamiento personal, clases de autor, piscina, sauna y una comunidad que comparte tu ritmo.</p>
+        <div class="social">
+          <a href="#!" class="tooltipped" data-tooltip="Instagram" aria-label="Instagram"><i class="material-icons">photo_camera</i></a>
+          <a href="#!" class="tooltipped" data-tooltip="YouTube" aria-label="YouTube"><i class="material-icons">smart_display</i></a>
+          <a href="#!" class="tooltipped" data-tooltip="Playlist en Spotify" aria-label="Spotify"><i class="material-icons">headphones</i></a>
+          <a href="#!" class="tooltipped" data-tooltip="WhatsApp" aria-label="WhatsApp"><i class="material-icons">chat</i></a>
+        </div>
+      </div>
+      <div class="col s6 l2">
+        <h4>Explora</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Sobre nosotros</a></li>
+          <li><a href="productos.html">Productos y servicios</a></li>
+          <li><a href="contacto.html">Contáctanos</a></li>
+          <li><a href="registro.html">Registro</a></li>
+        </ul>
+      </div>
+      <div class="col s6 l3">
+        <h4>Sitios de interés</h4>
+        <ul>
+          <li><a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer">OMS · Actividad física</a></li>
+          <li><a href="https://www.mindeporte.gov.co" target="_blank" rel="noopener noreferrer">Ministerio del Deporte de Colombia</a></li>
+          <li><a href="https://www.acsm.org" target="_blank" rel="noopener noreferrer">American College of Sports Medicine</a></li>
+          
+        </ul>
+      </div>
+      <div class="col s12 l3">
+        <h4>Contacto</h4>
+        <ul class="footer-contacto">
+          <li><i class="material-icons">location_on</i><span>Calle 94 # 11-20, Chicó, Bogotá</span></li>
+          <li><i class="material-icons">call</i><span>+57 601 555 0190</span></li>
+          <li><i class="material-icons">mail_outline</i><span>concierge@vitalisclub.co</span></li>
+          <li><i class="material-icons">schedule</i><span>Lun a vie 5:00–22:00<br>Sáb y dom 7:00–19:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    <div class="container">
+      <span>© <span id="anio">2026</span> Vitalis Club · Proyecto académico: marca, datos y precios ficticios. Fotografías: Pexels.</span>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón de acción flotante (Floating Action Button) -->
+<div class="fixed-action-btn">
+  <a class="btn-floating btn-large fab-vitalis" aria-label="Acciones rápidas"><i class="large material-icons">spa</i></a>
+  <ul>
+    <li><a class="btn-floating tooltipped" data-position="left" data-tooltip="Volver arriba" href="#top" aria-label="Volver arriba"><i class="material-icons">arrow_upward</i></a></li>
+    <li><a class="btn-floating tooltipped" data-position="left" data-tooltip="Agendar sesión de cortesía" href="contacto.html?motivo=clase#formulario" aria-label="Agendar sesión"><i class="material-icons">event</i></a></li>
+    <li><a class="btn-floating tooltipped" data-position="left" data-tooltip="Escríbenos" href="contacto.html#formulario" aria-label="Escríbenos"><i class="material-icons">mail</i></a></li>
+  </ul>
+</div>
+
+<!-- ===================== MODAL: INICIO DE SESIÓN ===================== -->
+<div id="modal-login" class="modal modal-vitalis" role="dialog" aria-labelledby="titulo-login">
+  <div class="modal-content">
+    <div class="row modal-grid">
+      <div class="col m5 modal-side">
+        <img src="img/login.jpg" alt="" aria-hidden="true">
+        <div class="modal-side-text">
+          <h3>Bienvenido de vuelta</h3>
+          <p>Ingresa para ver el listado de miembros y gestionar los registros.</p>
+        </div>
+      </div>
+      <div class="col s12 m7 modal-form">
+        <h4 id="titulo-login">Iniciar sesión</h4>
+        <p class="muted">Usa tu usuario o correo y tu contraseña.</p>
+
+        <form id="form-login" novalidate>
+          <div class="input-field">
+            <i class="material-icons prefix">person_outline</i>
+            <input id="login-usuario" type="text" autocomplete="username" required>
+            <label for="login-usuario">Usuario o correo</label>
+            <span class="helper-text" data-error=""></span>
+          </div>
+          <div class="input-field con-toggle">
+            <i class="material-icons prefix">lock_outline</i>
+            <input id="login-password" type="password" autocomplete="current-password" required>
+            <label for="login-password">Contraseña</label>
+            <button type="button" class="toggle-pass" data-target="login-password" aria-label="Mostrar contraseña"><i class="material-icons">visibility</i></button>
+            <span class="helper-text" data-error=""></span>
+          </div>
+          <p>
+            <label>
+              <input type="checkbox" class="filled-in" id="login-recordar">
+              <span>Recordarme en este equipo</span>
+            </label>
+          </p>
+          <div class="progress hide" id="login-progress"><div class="indeterminate"></div></div>
+          <div class="form-alert" id="login-alert" role="alert"></div>
+          <button type="submit" class="btn-large btn-vitalis btn-block waves-effect waves-light">Ingresar</button>
+        </form>
+
+        <div class="demo-cred"><i class="material-icons">info_outline</i><span>Usuario de prueba: <strong>admin</strong> · Contraseña: <strong>Vitalis2026*</strong></span></div>
+        <p class="login-links">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+      </div>
+    </div>
+  </div>
+  <a href="#!" class="modal-close modal-x" aria-label="Cerrar"><i class="material-icons">close</i></a>
+</div>
+
+<!-- JavaScript del framework (Materialize 1.0.0, no necesita jQuery) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<!-- Lógica propia del sitio -->
+<script src="js/funciones.js"></script>
+</body>
+</html>

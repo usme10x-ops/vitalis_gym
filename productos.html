@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Membresías, entrenamiento personal, clases, instalaciones y tienda de Vitalis Club.">
+  <meta name="theme-color" content="#0E0D0C">
+  <title>Productos y servicios | Vitalis Club</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografías (Google Fonts) e íconos (Material Icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Framework: Materialize CSS 1.0.0 (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+  <!-- Estilos propios: van después del framework para poder personalizarlo -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Activa las animaciones de aparición solo si JavaScript está disponible -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="pagina-productos">
+
+<!-- ===================== ENCABEZADO: barra promocional + navbar ===================== -->
+<header class="site-header" id="top">
+  <div class="promo-bar" id="promo-bar">
+    <div class="container promo-inner">
+      <span class="promo-tag">Membresía fundadora</span>
+      <span class="promo-text">Inscripción <strong>sin costo</strong> y una sesión privada de cortesía</span>
+      <span class="promo-countdown" id="promo-countdown" aria-live="off">00d 00h 00m 00s</span>
+      <a href="productos.html#membresias" class="btn btn-small promo-btn">Ver planes</a>
+      <button type="button" class="promo-close" id="promo-close" aria-label="Cerrar promoción"><i class="material-icons">close</i></button>
+    </div>
+  </div>
+
+  <nav class="nav-vitalis" aria-label="Navegación principal">
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo" aria-label="Vitalis Club, ir al inicio"><img src="img/logo.svg" alt="Vitalis Club"></a>
+      <a href="#" data-target="menu-movil" class="sidenav-trigger" aria-label="Abrir menú"><i class="material-icons">menu</i></a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Sobre nosotros</a></li>
+        <li class="active"><a href="productos.html" aria-current="page">Productos y servicios</a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+        <li><a class="dropdown-trigger" href="#!" data-target="dd-sitios">Sitios de interés<i class="material-icons right">arrow_drop_down</i></a></li>
+        <li data-auth="out"><a class="btn btn-login modal-trigger waves-effect waves-light" href="#modal-login"><i class="material-icons left">person_outline</i>Iniciar sesión</a></li>
+        <li data-auth="in"><a class="btn btn-login waves-effect waves-light" href="index.html#panel"><i class="material-icons left">dashboard</i><span class="js-usuario">Mi panel</span></a></li>
+        <li data-auth="in"><a href="#!" class="icon-link js-logout tooltipped" data-position="bottom" data-tooltip="Cerrar sesión" aria-label="Cerrar sesión"><i class="material-icons">logout</i></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- Contenido del menú desplegable "Sitios de interés" (Dropdown) -->
+<ul id="dd-sitios" class="dropdown-content dd-vitalis">
+  <li><a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer"><i class="material-icons">public</i><span>OMS · Actividad física<small>who.int</small></span></a></li>
+  <li><a href="https://www.mindeporte.gov.co" target="_blank" rel="noopener noreferrer"><i class="material-icons">flag</i><span>Ministerio del Deporte de Colombia<small>mindeporte.gov.co</small></span></a></li>
+  <li><a href="https://www.acsm.org" target="_blank" rel="noopener noreferrer"><i class="material-icons">science</i><span>American College of Sports Medicine<small>acsm.org</small></span></a></li>
+  <
+</ul>
+
+<!-- Menú lateral para celulares (Sidenav) -->
+<ul class="sidenav sidenav-vitalis" id="menu-movil">
+  <li class="sidenav-head"><img src="img/logo.svg" alt="Vitalis Club"><span>Club de bienestar</span></li>
+  <li><a href="index.html" class="sidenav-close"><i class="material-icons">home</i>Inicio</a></li>
+  <li><a href="nosotros.html" class="sidenav-close"><i class="material-icons">groups</i>Sobre nosotros</a></li>
+  <li class="active"><a href="productos.html" class="sidenav-close"><i class="material-icons">fitness_center</i>Productos y servicios</a></li>
+  <li><a href="contacto.html" class="sidenav-close"><i class="material-icons">mail_outline</i>Contáctanos</a></li>
+  <li><div class="divider"></div></li>
+  <li data-auth="out"><a href="#modal-login" class="modal-trigger sidenav-close"><i class="material-icons">login</i>Iniciar sesión</a></li>
+  <li data-auth="out"><a href="registro.html" class="sidenav-close"><i class="material-icons">person_add</i>Registrarse</a></li>
+  <li data-auth="in"><a href="index.html#panel" class="sidenav-close"><i class="material-icons">dashboard</i>Mi panel</a></li>
+  <li data-auth="in"><a href="#!" class="js-logout sidenav-close"><i class="material-icons">logout</i>Cerrar sesión</a></li>
+  <li><div class="divider"></div></li>
+  <li><a class="subheader">Sitios de interés</a></li>
+  <li><a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer"><i class="material-icons">open_in_new</i>OMS · Actividad física</a></li>
+  <li><a href="https://www.mindeporte.gov.co" target="_blank" rel="noopener noreferrer"><i class="material-icons">open_in_new</i>Ministerio del Deporte de Colombia</a></li>
+  <li><a href="https://www.acsm.org" target="_blank" rel="noopener noreferrer"><i class="material-icons">open_in_new</i>American College of Sports Medicine</a></li>
+
+</ul>
+
+<main id="contenido">
+
+  <!-- Banner de la página -->
+  <section class="page-hero">
+    <img class="page-hero-img" src="img/header-productos.jpg" alt="" aria-hidden="true">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html" class="breadcrumb">Inicio</a>
+        <span class="breadcrumb">Productos y servicios</span>
+      </div>
+      <h1 class="display">Entrena a tu <span class="serif">manera</span></h1>
+      <p class="lead">Membresías flexibles, entrenamiento personal 1:1, más de 90 clases a la semana y una tienda con lo esencial para entrenar.</p>
+    </div>
+  </section>
+
+  <!-- Menú de secciones (se resalta con ScrollSpy) -->
+  <div class="subnav" aria-label="Secciones de la página">
+    <div class="container">
+      <ul class="subnav-list">
+        <li><a href="#membresias">Membresías</a></li>
+        <li><a href="#personal">Entrenamiento personal</a></li>
+        <li><a href="#clases">Clases</a></li>
+        <li><a href="#instalaciones">Instalaciones</a></li>
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MEMBRESÍAS -->
+  <section id="membresias" class="section section-light scrollspy">
+    <div class="container">
+      <div class="section-head center-align reveal">
+        <span class="eyebrow eyebrow-dark">Membresías</span>
+        <h2 class="section-title">Elige tu <span class="serif">plan</span></h2>
+        <p class="lead-sm">Sin cuota de inscripción con la membresía fundadora. Cambia de plan cuando quieras.</p>
+        <div class="switch plan-switch">
+          <label>
+            Mensual
+            <input type="checkbox" id="switch-anual">
+            <span class="lever"></span>
+            Anual <span class="ahorro">−15 %</span>
+          </label>
+        </div>
+      </div>
+      <div class="row equal">
+        <div class="col s12 m6 l4">
+          <div class="plan-card reveal">
+            
+            <span class="plan-name">Esencial</span>
+            <p class="plan-desc">Lo esencial, con el estándar Vitalis.</p>
+            <div class="plan-price"><span class="moneda">$</span><span class="precio" data-mensual="219000">219.000</span><span class="periodo">/mes</span></div>
+            <p class="plan-nota">Pago mes a mes · sin permanencia</p>
+            <ul class="plan-features">
+              <li><i class="material-icons">check</i>Acceso a tu club</li>
+              <li><i class="material-icons">check</i>Sala de fuerza y cardio</li>
+              <li><i class="material-icons">check</i>8 clases grupales al mes</li>
+              <li><i class="material-icons">check</i>Evaluación inicial Vitalis Scan</li>
+              <li><i class="material-icons">check</i>Toallas y amenities</li>
+              <li class="off"><i class="material-icons">close</i>Piscina y sauna</li>
+              <li class="off"><i class="material-icons">close</i>Invitados</li>
+            </ul>
+            <a href="contacto.html?plan=esencial#formulario" class="btn-large btn-dark btn-block waves-effect waves-light">Elegir Esencial</a>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="plan-card destacado reveal">
+            <span class="plan-badge">Más popular</span>
+            <span class="plan-name">Signature</span>
+            <p class="plan-desc">El equilibrio entre entrenamiento y bienestar.</p>
+            <div class="plan-price"><span class="moneda">$</span><span class="precio" data-mensual="339000">339.000</span><span class="periodo">/mes</span></div>
+            <p class="plan-nota">Pago mes a mes · sin permanencia</p>
+            <ul class="plan-features">
+              <li><i class="material-icons">check</i>Acceso a los 5 clubes</li>
+              <li><i class="material-icons">check</i>Clases grupales ilimitadas</li>
+              <li><i class="material-icons">check</i>Piscina, sauna y zona de recuperación</li>
+              <li><i class="material-icons">check</i>1 sesión mensual con coach</li>
+              <li><i class="material-icons">check</i>2 invitados al mes</li>
+
+            </ul>
+            <a href="contacto.html?plan=signature#formulario" class="btn-large btn-vitalis btn-block waves-effect waves-light">Elegir Signature</a>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="plan-card reveal">
+            
+            <span class="plan-name">Privé</span>
+            <p class="plan-desc">Acompañamiento total y servicios exclusivos.</p>
+            <div class="plan-price"><span class="moneda">$</span><span class="precio" data-mensual="589000">589.000</span><span class="periodo">/mes</span></div>
+            <p class="plan-nota">Pago mes a mes · sin permanencia</p>
+            <ul class="plan-features">
+              <li><i class="material-icons">check</i>Todo lo del plan Signature</li>
+              <li><i class="material-icons">check</i>4 sesiones de entrenamiento personal al mes</li>
+              <li><i class="material-icons">check</i>Plan de nutrición personalizado</li>
+              <li><i class="material-icons">check</i>Locker privado y lavandería</li>
+              <li><i class="material-icons">check</i>4 invitados al mes</li>
+
+            </ul>
+            <a href="contacto.html?plan=prive#formulario" class="btn-large btn-dark btn-block waves-effect waves-light">Elegir Privé</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRENAMIENTO PERSONAL -->
+  <section id="personal" class="section section-dark scrollspy">
+    <div class="container">
+      <div class="row valign-row">
+        <div class="col s12 l6 reveal">
+          <img class="responsive-img rounded-img materialboxed" src="img/entrenamiento-personal.jpg" data-caption="Sesión de entrenamiento personal en el área de combate" alt="Coach conversando con una deportista sentada en el borde del ring">
+        </div>
+        <div class="col s12 l6 reveal">
+          <span class="eyebrow">Entrenamiento personal 1:1</span>
+          <h2 class="section-title">Un plan hecho <span class="serif">solo</span> para ti</h2>
+          <p class="lead-sm">Sesiones uno a uno con un coach certificado y un plan que integra entrenamiento, nutrición y recuperación a partir de tus datos.</p>
+          <ul class="check-list">
+            <li><i class="material-icons">check_circle</i>Evaluación Vitalis Scan antes de empezar.</li>
+            <li><i class="material-icons">check_circle</i>Coach asignado según tu objetivo y horario.</li>
+            <li><i class="material-icons">check_circle</i>Seguimiento en la app y reevaluación cada 6 semanas.</li>
+            <li><i class="material-icons">check_circle</i>Tu primera sesión es de cortesía al inscribirte.</li>
+          </ul>
+          <a href="contacto.html?motivo=personal#formulario" class="btn-large btn-vitalis waves-effect waves-light">Agendar sesión de cortesía</a>
+        </div>
+      </div>
+
+      <h3 class="sub-title reveal">Enfoque <span class="serif">integral</span></h3>
+      <div class="row equal">
+        <div class="col s12 m6 l4">
+          <div class="holistic-card reveal">
+            <i class="material-icons">school</i>
+            <h4>Coaches certificados</h4>
+            <p>Todo el equipo se forma en Vitalis Academy con un mismo estándar de calidad.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="holistic-card reveal">
+            <i class="material-icons">restaurant</i>
+            <h4>Nutrición</h4>
+            <p>Planes de alimentación basados en hábitos, sin dietas extremas ni restricciones innecesarias.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="holistic-card reveal">
+            <i class="material-icons">hot_tub</i>
+            <h4>Recuperación</h4>
+            <p>Sauna, piscina, movilidad y respiración guiadas por tu coach.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="holistic-card reveal">
+            <i class="material-icons">show_chart</i>
+            <h4>Progreso medible</h4>
+            <p>Tus métricas, cargas y avances siempre visibles en la app Vitalis.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="holistic-card reveal">
+            <i class="material-icons">videocam</i>
+            <h4>Entrenamiento virtual</h4>
+            <p>Sesiones en vivo o guiadas para entrenar cuando viajas o desde casa.</p>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="holistic-card reveal">
+            <i class="material-icons">emoji_events</i>
+            <h4>Programas de 12 semanas</h4>
+            <p>Metas claras, acompañamiento cercano y resultados que se pueden medir.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title reveal">Elige tu <span class="serif">coach</span></h3>
+      <div class="carousel coach-carousel">
+        <div class="carousel-item">
+          <div class="coach-mini">
+            <img src="img/avatar-daniel.svg" alt="Ilustración de Daniel Herrera">
+            <div class="coach-mini-body">
+              <h4>Daniel Herrera</h4>
+              <p>Master Coach · Fuerza</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="coach-mini">
+            <img src="img/avatar-laura.svg" alt="Ilustración de Laura Méndez">
+            <div class="coach-mini-body">
+              <h4>Laura Méndez</h4>
+              <p>Master Coach · Entrenamiento personal</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="coach-mini">
+            <img src="img/avatar-andres.svg" alt="Ilustración de Andrés Rojas">
+            <div class="coach-mini-body">
+              <h4>Andrés Rojas</h4>
+              <p>Coach Élite · Boxeo</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="coach-mini">
+            <img src="img/avatar-valentina.svg" alt="Ilustración de Valentina Gómez">
+            <div class="coach-mini-body">
+              <h4>Valentina Gómez</h4>
+              <p>Coach Élite · Nutrición</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="coach-mini">
+            <img src="img/avatar-camila.svg" alt="Ilustración de Camila Ortiz">
+            <div class="coach-mini-body">
+              <h4>Camila Ortiz</h4>
+              <p>Coach Senior · Yoga y movilidad</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="coach-mini">
+            <img src="img/avatar-santiago.svg" alt="Ilustración de Santiago Pérez">
+            <div class="coach-mini-body">
+              <h4>Santiago Pérez</h4>
+              <p>Coach Senior · Natación y HIIT</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title reveal">Niveles y tarifas por sesión</h3>
+      <div class="tabla-contenedor reveal">
+        <table class="striped highlight responsive-table tabla-oscura">
+          <thead>
+            <tr><th scope="col">Nivel</th><th scope="col">Experiencia</th><th scope="col">Ideal para</th><th scope="col">Sesión</th><th scope="col">Paquete x10 (paga 9)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Coach</strong></td>
+              <td>1 a 3 años</td>
+              <td>Personas que empiezan a entrenar</td>
+              <td>$120.000</td>
+              <td>$1.080.000</td>
+            </tr>
+            <tr>
+              <td><strong>Coach Senior</strong></td>
+              <td>3 a 6 años</td>
+              <td>Objetivos específicos y técnica</td>
+              <td>$160.000</td>
+              <td>$1.440.000</td>
+            </tr>
+            <tr>
+              <td><strong>Coach Élite</strong></td>
+              <td>Más de 6 años</td>
+              <td>Rendimiento y competencia</td>
+              <td>$210.000</td>
+              <td>$1.890.000</td>
+            </tr>
+            <tr>
+              <td><strong>Master Coach</strong></td>
+              <td>Formador de coaches</td>
+              <td>Atletas y casos especiales</td>
+              <td>$280.000</td>
+              <td>$2.520.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASES GRUPALES -->
+  <section id="clases" class="section section-light scrollspy">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow eyebrow-dark">Clases grupales</span>
+        <h2 class="section-title">Más de 90 clases <span class="serif">cada semana</span></h2>
+        <p class="lead-sm">Toca una clase para ver de qué se trata y qué necesitas llevar.</p>
+      </div>
+      <div class="row equal">
+        <div class="col s12 m6 l4">
+          <div class="card clase-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/clase-fuerza.jpg" alt="Sala de fuerza con bancos y mancuernas frente a ventanales" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Fuerza<i class="material-icons right">more_vert</i></span>
+              <div class="clase-meta">
+                <span class="intensidad" title="Intensidad 4 de 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span>
+                <span><i class="material-icons">timer</i>55 min</span>
+                <span><i class="material-icons">place</i>Sala de fuerza</span>
+              </div>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Fuerza<i class="material-icons right">close</i></span>
+              <p>Técnica y progresión en los básicos: sentadilla, peso muerto, press y dominadas. Se trabaja por niveles, con cargas ajustadas a cada persona.</p>
+              <p><strong>Qué llevar:</strong> Zapatos planos y agua; la toalla te la damos.</p>
+              <a href="contacto.html?motivo=clase#formulario" class="btn btn-vitalis waves-effect waves-light">Reservar clase</a>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card clase-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/clase-hiit.jpg" alt="Zona funcional con balones, mancuernas y pista de entrenamiento" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">HIIT Funcional<i class="material-icons right">more_vert</i></span>
+              <div class="clase-meta">
+                <span class="intensidad" title="Intensidad 5 de 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span>
+                <span><i class="material-icons">timer</i>45 min</span>
+                <span><i class="material-icons">place</i>Zona funcional</span>
+              </div>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">HIIT Funcional<i class="material-icons right">close</i></span>
+              <p>Intervalos de alta intensidad con kettlebells, balones y trineo. Mucha energía en poco tiempo.</p>
+              <p><strong>Qué llevar:</strong> Ropa cómoda y buena hidratación.</p>
+              <a href="contacto.html?motivo=clase#formulario" class="btn btn-vitalis waves-effect waves-light">Reservar clase</a>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card clase-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/clase-boxeo.jpg" alt="Dos personas practicando sparring con guantes y careta" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Boxeo<i class="material-icons right">more_vert</i></span>
+              <div class="clase-meta">
+                <span class="intensidad" title="Intensidad 4 de 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span>
+                <span><i class="material-icons">timer</i>50 min</span>
+                <span><i class="material-icons">place</i>Área de combate</span>
+              </div>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Boxeo<i class="material-icons right">close</i></span>
+              <p>Técnica de golpes, desplazamientos y trabajo en saco y con compañero. No necesitas experiencia previa.</p>
+              <p><strong>Qué llevar:</strong> Vendas y guantes (también los prestamos).</p>
+              <a href="contacto.html?motivo=clase#formulario" class="btn btn-vitalis waves-effect waves-light">Reservar clase</a>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card clase-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/clase-natacion.jpg" alt="Nadadores entrenando en los carriles de la piscina" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Natación<i class="material-icons right">more_vert</i></span>
+              <div class="clase-meta">
+                <span class="intensidad" title="Intensidad 3 de 5"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span>
+                <span><i class="material-icons">timer</i>50 min</span>
+                <span><i class="material-icons">place</i>Piscina</span>
+              </div>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Natación<i class="material-icons right">close</i></span>
+              <p>Técnica de crol y espalda, respiración y series por niveles en piscina climatizada de 25 metros.</p>
+              <p><strong>Qué llevar:</strong> Traje de baño, gorro y gafas.</p>
+              <a href="contacto.html?motivo=clase#formulario" class="btn btn-vitalis waves-effect waves-light">Reservar clase</a>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card clase-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/clase-yoga.jpg" alt="Estudio de yoga luminoso con mats y bloques" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Yoga y movilidad<i class="material-icons right">more_vert</i></span>
+              <div class="clase-meta">
+                <span class="intensidad" title="Intensidad 2 de 5"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span>
+                <span><i class="material-icons">timer</i>60 min</span>
+                <span><i class="material-icons">place</i>Estudio de yoga</span>
+              </div>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Yoga y movilidad<i class="material-icons right">close</i></span>
+              <p>Posturas, respiración y movilidad para recuperar el cuerpo después de entrenar fuerte.</p>
+              <p><strong>Qué llevar:</strong> Ropa cómoda; los mats están incluidos.</p>
+              <a href="contacto.html?motivo=clase#formulario" class="btn btn-vitalis waves-effect waves-light">Reservar clase</a>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card clase-card reveal">
+            <div class="card-image">
+              <img class="activator" src="img/clase-remo.jpg" alt="Fila de remoergómetros en una sala con ring y sacos de boxeo" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Remo indoor<i class="material-icons right">more_vert</i></span>
+              <div class="clase-meta">
+                <span class="intensidad" title="Intensidad 4 de 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span>
+                <span><i class="material-icons">timer</i>45 min</span>
+                <span><i class="material-icons">place</i>Sala de remo</span>
+              </div>
+            </div>
+            <div class="card-reveal">
+              <span class="card-title">Remo indoor<i class="material-icons right">close</i></span>
+              <p>Intervalos en remoergómetro para ganar resistencia y potencia de todo el cuerpo, sin impacto en las articulaciones.</p>
+              <p><strong>Qué llevar:</strong> Tenis con suela plana y agua.</p>
+              <a href="contacto.html?motivo=clase#formulario" class="btn btn-vitalis waves-effect waves-light">Reservar clase</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title reveal">Horario de la semana · club Chicó</h3>
+      <div class="card horario-card reveal">
+        <div class="card-tabs">
+          <ul class="tabs tabs-fixed-width">
+            <li class="tab"><a class="active" href="#dia-lun">Lun</a></li>
+            <li class="tab"><a href="#dia-mar">Mar</a></li>
+            <li class="tab"><a href="#dia-mie">Mié</a></li>
+            <li class="tab"><a href="#dia-jue">Jue</a></li>
+            <li class="tab"><a href="#dia-vie">Vie</a></li>
+            <li class="tab"><a href="#dia-sab">Sáb</a></li>
+          </ul>
+        </div>
+        <div class="card-content tabla-contenedor">
+          <div id="dia-lun">
+            <table class="striped highlight tabla-vitalis">
+              <caption class="hide">Clases del lunes</caption>
+              <thead>
+                <tr><th scope="col">Hora</th><th scope="col">Clase</th><th scope="col">Coach</th><th scope="col">Sala</th><th scope="col">Disponibilidad</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>6:00</strong></td>
+                  <td>Fuerza</td>
+                  <td>Daniel Herrera</td>
+                  <td>Sala de fuerza</td>
+                  <td><span class="estado estado-activo">6 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>7:00</strong></td>
+                  <td>Yoga y movilidad</td>
+                  <td>Camila Ortiz</td>
+                  <td>Estudio de yoga</td>
+                  <td><span class="estado estado-activo">9 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>12:30</strong></td>
+                  <td>Remo indoor</td>
+                  <td>Laura Méndez</td>
+                  <td>Sala de remo</td>
+                  <td><span class="estado estado-activo">4 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>18:00</strong></td>
+                  <td>Boxeo</td>
+                  <td>Andrés Rojas</td>
+                  <td>Área de combate</td>
+                  <td><span class="estado estado-activo">2 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>19:00</strong></td>
+                  <td>HIIT Funcional</td>
+                  <td>Santiago Pérez</td>
+                  <td>Zona funcional</td>
+                  <td><span class="estado estado-activo">5 cupos</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="dia-mar">
+            <table class="striped highlight tabla-vitalis">
+              <caption class="hide">Clases del martes</caption>
+              <thead>
+                <tr><th scope="col">Hora</th><th scope="col">Clase</th><th scope="col">Coach</th><th scope="col">Sala</th><th scope="col">Disponibilidad</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>6:00</strong></td>
+                  <td>Natación</td>
+                  <td>Santiago Pérez</td>
+                  <td>Piscina</td>
+                  <td><span class="estado estado-activo">8 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>7:00</strong></td>
+                  <td>Remo indoor</td>
+                  <td>Laura Méndez</td>
+                  <td>Sala de remo</td>
+                  <td><span class="estado estado-activo">10 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>12:30</strong></td>
+                  <td>Fuerza</td>
+                  <td>Daniel Herrera</td>
+                  <td>Sala de fuerza</td>
+                  <td><span class="estado estado-activo">3 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>18:00</strong></td>
+                  <td>HIIT Funcional</td>
+                  <td>Santiago Pérez</td>
+                  <td>Zona funcional</td>
+                  <td><span class="estado estado-activo">7 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>19:30</strong></td>
+                  <td>Boxeo</td>
+                  <td>Andrés Rojas</td>
+                  <td>Área de combate</td>
+                  <td><span class="estado estado-pendiente">Lleno</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="dia-mie">
+            <table class="striped highlight tabla-vitalis">
+              <caption class="hide">Clases del miércoles</caption>
+              <thead>
+                <tr><th scope="col">Hora</th><th scope="col">Clase</th><th scope="col">Coach</th><th scope="col">Sala</th><th scope="col">Disponibilidad</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>6:00</strong></td>
+                  <td>Fuerza</td>
+                  <td>Daniel Herrera</td>
+                  <td>Sala de fuerza</td>
+                  <td><span class="estado estado-activo">5 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>7:00</strong></td>
+                  <td>Yoga y movilidad</td>
+                  <td>Camila Ortiz</td>
+                  <td>Estudio de yoga</td>
+                  <td><span class="estado estado-activo">11 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>12:30</strong></td>
+                  <td>Remo indoor</td>
+                  <td>Laura Méndez</td>
+                  <td>Sala de remo</td>
+                  <td><span class="estado estado-activo">6 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>18:00</strong></td>
+                  <td>Natación</td>
+                  <td>Santiago Pérez</td>
+                  <td>Piscina</td>
+                  <td><span class="estado estado-activo">4 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>19:00</strong></td>
+                  <td>Boxeo</td>
+                  <td>Andrés Rojas</td>
+                  <td>Área de combate</td>
+                  <td><span class="estado estado-activo">3 cupos</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="dia-jue">
+            <table class="striped highlight tabla-vitalis">
+              <caption class="hide">Clases del jueves</caption>
+              <thead>
+                <tr><th scope="col">Hora</th><th scope="col">Clase</th><th scope="col">Coach</th><th scope="col">Sala</th><th scope="col">Disponibilidad</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>6:00</strong></td>
+                  <td>Yoga y movilidad</td>
+                  <td>Camila Ortiz</td>
+                  <td>Estudio de yoga</td>
+                  <td><span class="estado estado-activo">12 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>7:00</strong></td>
+                  <td>HIIT Funcional</td>
+                  <td>Santiago Pérez</td>
+                  <td>Zona funcional</td>
+                  <td><span class="estado estado-activo">7 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>12:30</strong></td>
+                  <td>Fuerza</td>
+                  <td>Daniel Herrera</td>
+                  <td>Sala de fuerza</td>
+                  <td><span class="estado estado-activo">4 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>18:00</strong></td>
+                  <td>Boxeo</td>
+                  <td>Andrés Rojas</td>
+                  <td>Área de combate</td>
+                  <td><span class="estado estado-activo">1 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>19:30</strong></td>
+                  <td>Natación</td>
+                  <td>Santiago Pérez</td>
+                  <td>Piscina</td>
+                  <td><span class="estado estado-activo">9 cupos</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="dia-vie">
+            <table class="striped highlight tabla-vitalis">
+              <caption class="hide">Clases del viernes</caption>
+              <thead>
+                <tr><th scope="col">Hora</th><th scope="col">Clase</th><th scope="col">Coach</th><th scope="col">Sala</th><th scope="col">Disponibilidad</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>6:00</strong></td>
+                  <td>Natación</td>
+                  <td>Santiago Pérez</td>
+                  <td>Piscina</td>
+                  <td><span class="estado estado-activo">9 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>7:00</strong></td>
+                  <td>Fuerza</td>
+                  <td>Daniel Herrera</td>
+                  <td>Sala de fuerza</td>
+                  <td><span class="estado estado-activo">6 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>12:30</strong></td>
+                  <td>Remo indoor</td>
+                  <td>Laura Méndez</td>
+                  <td>Sala de remo</td>
+                  <td><span class="estado estado-activo">10 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>18:00</strong></td>
+                  <td>HIIT Funcional + DJ en vivo</td>
+                  <td>Santiago Pérez</td>
+                  <td>Zona funcional</td>
+                  <td><span class="estado estado-pendiente">Lleno</span></td>
+                </tr>
+                <tr>
+                  <td><strong>19:30</strong></td>
+                  <td>Boxeo + DJ en vivo</td>
+                  <td>Andrés Rojas</td>
+                  <td>Área de combate</td>
+                  <td><span class="estado estado-activo">2 cupos</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="dia-sab">
+            <table class="striped highlight tabla-vitalis">
+              <caption class="hide">Clases del sábado</caption>
+              <thead>
+                <tr><th scope="col">Hora</th><th scope="col">Clase</th><th scope="col">Coach</th><th scope="col">Sala</th><th scope="col">Disponibilidad</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>8:00</strong></td>
+                  <td>Fuerza</td>
+                  <td>Laura Méndez</td>
+                  <td>Sala de fuerza</td>
+                  <td><span class="estado estado-activo">7 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>9:00</strong></td>
+                  <td>Yoga y movilidad</td>
+                  <td>Camila Ortiz</td>
+                  <td>Estudio de yoga</td>
+                  <td><span class="estado estado-activo">14 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>10:00</strong></td>
+                  <td>Boxeo</td>
+                  <td>Andrés Rojas</td>
+                  <td>Área de combate</td>
+                  <td><span class="estado estado-activo">5 cupos</span></td>
+                </tr>
+                <tr>
+                  <td><strong>11:00</strong></td>
+                  <td>Remo indoor</td>
+                  <td>Laura Méndez</td>
+                  <td>Sala de remo</td>
+                  <td><span class="estado estado-activo">3 cupos</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALACIONES: galería de imágenes -->
+  <section id="instalaciones" class="section section-dark scrollspy">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Instalaciones</span>
+        <h2 class="section-title">Espacios diseñados <span class="serif">para inspirar</span></h2>
+        <p class="lead-sm">Haz clic en cualquier imagen para verla en grande.</p>
+      </div>
+      <div class="gallery">
+        <figure class="gallery-item alto reveal">
+          <img class="materialboxed" src="img/galeria-1.jpg" data-caption="Zona de sacos · club Usaquén" alt="Sacos de boxeo rojo y verde colgados junto a un ventanal" loading="lazy">
+          <figcaption>Zona de sacos · club Usaquén</figcaption>
+        </figure>
+        <figure class="gallery-item ancho reveal">
+          <img class="materialboxed" src="img/galeria-2.jpg" data-caption="Sala de máquinas · club Chicó" alt="Sala de máquinas con techo de madera, ventanales y luz natural" loading="lazy">
+          <figcaption>Sala de máquinas · club Chicó</figcaption>
+        </figure>
+        <figure class="gallery-item alto reveal">
+          <img class="materialboxed" src="img/galeria-3.jpg" data-caption="Área de combate" alt="Saco de boxeo negro en un espacio con luz tenue" loading="lazy">
+          <figcaption>Área de combate</figcaption>
+        </figure>
+        <figure class="gallery-item ancho reveal">
+          <img class="materialboxed" src="img/galeria-4.jpg" data-caption="Sauna finlandesa" alt="Sauna de madera con estufa de piedras e iluminación cálida" loading="lazy">
+          <figcaption>Sauna finlandesa</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIENDA -->
+  <section id="tienda" class="section section-light scrollspy">
+    <div class="container">
+      <div class="section-head tienda-head">
+        <div class="reveal">
+          <span class="eyebrow eyebrow-dark">Tienda Vitalis</span>
+          <h2 class="section-title">Lo esencial para <span class="serif">entrenar</span></h2>
+        </div>
+        <div class="carrito-resumen" id="carrito-resumen" aria-live="polite">
+          <i class="material-icons">shopping_bag</i>
+          <span><strong id="carrito-cantidad">0</strong> productos · <strong id="carrito-total">$0</strong></span>
+          <button type="button" class="btn-flat" id="carrito-vaciar">Vaciar</button>
+        </div>
+      </div>
+      <div class="row equal">
+        <div class="col s12 m6 l4">
+          <div class="card product-card reveal">
+            <div class="card-image">
+              <img src="img/producto-proteina.jpg" alt="Proteína Whey Isolate" loading="lazy">
+              <span class="product-tag ">Más vendido</span>
+            </div>
+            <div class="card-content">
+              <span class="card-title">Proteína Whey Isolate</span>
+              <div class="rating" aria-label="Calificación 4,5 de 5"><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star_half</i><span>(128)</span></div>
+              <p>2 lb · sabor chocolate · 25 g de proteína por porción.</p>
+              <p class="product-price">$219.900</p>
+            </div>
+            <div class="card-action">
+              <button type="button" class="btn btn-vitalis js-agregar waves-effect waves-light" data-producto="Proteína Whey Isolate" data-precio="219900"><i class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card product-card reveal">
+            <div class="card-image">
+              <img src="img/producto-shaker.jpg" alt="Shaker Vitalis 700 ml" loading="lazy">
+              
+            </div>
+            <div class="card-content">
+              <span class="card-title">Shaker Vitalis 700 ml</span>
+              <div class="rating" aria-label="Calificación 5 de 5"><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><span>(64)</span></div>
+              <p>Libre de BPA, con tapa dorada a prueba de fugas.</p>
+              <p class="product-price">$49.900</p>
+            </div>
+            <div class="card-action">
+              <button type="button" class="btn btn-vitalis js-agregar waves-effect waves-light" data-producto="Shaker Vitalis 700 ml" data-precio="49900"><i class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card product-card reveal">
+            <div class="card-image">
+              <img src="img/producto-botella.jpg" alt="Botella térmica 750 ml" loading="lazy">
+              <span class="product-tag nuevo">Nuevo</span>
+            </div>
+            <div class="card-content">
+              <span class="card-title">Botella térmica 750 ml</span>
+              <div class="rating" aria-label="Calificación 4,5 de 5"><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star_half</i><span>(41)</span></div>
+              <p>Acero inoxidable de doble pared, en marfil u ónix.</p>
+              <p class="product-price">$89.900</p>
+            </div>
+            <div class="card-action">
+              <button type="button" class="btn btn-vitalis js-agregar waves-effect waves-light" data-producto="Botella térmica 750 ml" data-precio="89900"><i class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card product-card reveal">
+            <div class="card-image">
+              <img src="img/producto-bandas.jpg" alt="Bandas de resistencia x3" loading="lazy">
+              
+            </div>
+            <div class="card-content">
+              <span class="card-title">Bandas de resistencia x3</span>
+              <div class="rating" aria-label="Calificación 4,5 de 5"><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star_half</i><span>(87)</span></div>
+              <p>Tres niveles de tensión para activación, movilidad y fuerza.</p>
+              <p class="product-price">$69.900</p>
+            </div>
+            <div class="card-action">
+              <button type="button" class="btn btn-vitalis js-agregar waves-effect waves-light" data-producto="Bandas de resistencia x3" data-precio="69900"><i class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card product-card reveal">
+            <div class="card-image">
+              <img src="img/producto-toalla.jpg" alt="Set de toallas Vitalis" loading="lazy">
+              
+            </div>
+            <div class="card-content">
+              <span class="card-title">Set de toallas Vitalis</span>
+              <div class="rating" aria-label="Calificación 4 de 5"><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star_border</i><span>(39)</span></div>
+              <p>Algodón de secado rápido, en marfil y ónix.</p>
+              <p class="product-price">$74.900</p>
+            </div>
+            <div class="card-action">
+              <button type="button" class="btn btn-vitalis js-agregar waves-effect waves-light" data-producto="Set de toallas Vitalis" data-precio="74900"><i class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card product-card reveal">
+            <div class="card-image">
+              <img src="img/producto-rodillo.jpg" alt="Rodillo de espuma" loading="lazy">
+              <span class="product-tag nuevo">Nuevo</span>
+            </div>
+            <div class="card-content">
+              <span class="card-title">Rodillo de espuma</span>
+              <div class="rating" aria-label="Calificación 5 de 5"><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><i class="material-icons">star</i><span>(52)</span></div>
+              <p>Liberación miofascial para recuperarte después de entrenar.</p>
+              <p class="product-price">$89.900</p>
+            </div>
+            <div class="card-action">
+              <button type="button" class="btn btn-vitalis js-agregar waves-effect waves-light" data-producto="Rodillo de espuma" data-precio="89900"><i class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section id="faq" class="section section-light scrollspy" style="padding-top: 0;">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 l4 reveal">
+          <span class="eyebrow eyebrow-dark">Preguntas frecuentes</span>
+          <h2 class="section-title">Resolvemos tus <span class="serif">dudas</span></h2>
+          <p class="lead-sm">¿No encuentras tu respuesta? <a href="contacto.html">Escríbenos</a> y te contestamos en menos de 24 horas.</p>
+        </div>
+        <div class="col s12 l8">
+          <ul class="collapsible faq reveal">
+        <li class="active">
+          <div class="collapsible-header"><i class="material-icons">help_outline</i>¿Hay permanencia mínima o cuota de inscripción?<i class="material-icons toggle">add</i></div>
+          <div class="collapsible-body"><p>No. Los planes mensuales no tienen permanencia y, con la membresía fundadora, la inscripción no tiene costo. Puedes cancelar con 30 días de aviso.</p></div>
+        </li>
+        <li>
+          <div class="collapsible-header"><i class="material-icons">help_outline</i>¿Qué incluye la sesión de cortesía?<i class="material-icons toggle">add</i></div>
+          <div class="collapsible-body"><p>Una evaluación Vitalis Scan, una conversación sobre tus objetivos y una sesión privada de 45 minutos con un coach. Te la regalamos al inscribirte en cualquier plan.</p></div>
+        </li>
+        <li>
+          <div class="collapsible-header"><i class="material-icons">help_outline</i>¿Puedo congelar mi membresía?<i class="material-icons toggle">add</i></div>
+          <div class="collapsible-body"><p>Sí. Puedes congelarla hasta 60 días al año por viaje, incapacidad médica o motivos personales, desde la app o en recepción.</p></div>
+        </li>
+        <li>
+          <div class="collapsible-header"><i class="material-icons">help_outline</i>¿Puedo llevar invitados?<i class="material-icons toggle">add</i></div>
+          <div class="collapsible-body"><p>El plan Signature incluye 2 invitados al mes y el plan Privé, 4. Tus invitados deben registrarse en recepción con su documento.</p></div>
+        </li>
+        <li>
+          <div class="collapsible-header"><i class="material-icons">help_outline</i>¿Qué necesito para mi primera clase?<i class="material-icons toggle">add</i></div>
+          <div class="collapsible-body"><p>Ropa cómoda y tenis. Las toallas, el agua y los amenities están incluidos en todos los clubes. Llega 10 minutos antes para conocer a tu coach.</p></div>
+        </li>
+        <li>
+          <div class="collapsible-header"><i class="material-icons">help_outline</i>¿Cómo funcionan las compras de la tienda?<i class="material-icons toggle">add</i></div>
+          <div class="collapsible-body"><p>En esta demostración los productos se agregan a una bolsa que se guarda en tu navegador. En una tienda real, el pago se haría en una pasarela segura.</p></div>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== PIE DE PÁGINA ===================== -->
+<footer class="page-footer footer-vitalis">
+  <div class="container">
+    <div class="row">
+      <div class="col s12 l4">
+        <img class="footer-logo" src="img/logo.svg" alt="Vitalis Club">
+        <p>Club de bienestar con entrenamiento personal, clases de autor, piscina, sauna y una comunidad que comparte tu ritmo.</p>
+        <div class="social">
+          <a href="#!" class="tooltipped" data-tooltip="Instagram" aria-label="Instagram"><i class="material-icons">photo_camera</i></a>
+          <a href="#!" class="tooltipped" data-tooltip="YouTube" aria-label="YouTube"><i class="material-icons">smart_display</i></a>
+          <a href="#!" class="tooltipped" data-tooltip="Playlist en Spotify" aria-label="Spotify"><i class="material-icons">headphones</i></a>
+          <a href="#!" class="tooltipped" data-tooltip="WhatsApp" aria-label="WhatsApp"><i class="material-icons">chat</i></a>
+        </div>
+      </div>
+      <div class="col s6 l2">
+        <h4>Explora</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Sobre nosotros</a></li>
+          <li><a href="productos.html">Productos y servicios</a></li>
+          <li><a href="contacto.html">Contáctanos</a></li>
+          <li><a href="registro.html">Registro</a></li>
+        </ul>
+      </div>
+      <div class="col s6 l3">
+        <h4>Sitios de interés</h4>
+        <ul>
+          <li><a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer">OMS · Actividad física</a></li>
+          <li><a href="https://www.mindeporte.gov.co" target="_blank" rel="noopener noreferrer">Ministerio del Deporte de Colombia</a></li>
+          <li><a href="https://www.acsm.org" target="_blank" rel="noopener noreferrer">American College of Sports Medicine</a></li>
+        
+        </ul>
+      </div>
+      <div class="col s12 l3">
+        <h4>Contacto</h4>
+        <ul class="footer-contacto">
+          <li><i class="material-icons">location_on</i><span>Calle 94 # 11-20, Chicó, Bogotá</span></li>
+          <li><i class="material-icons">call</i><span>+57 601 555 0190</span></li>
+          <li><i class="material-icons">mail_outline</i><span>concierge@vitalisclub.co</span></li>
+          <li><i class="material-icons">schedule</i><span>Lun a vie 5:00–22:00<br>Sáb y dom 7:00–19:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    <div class="container">
+      <span>© <span id="anio">2026</span> Vitalis Club · Proyecto académico: marca, datos y precios ficticios. Fotografías: Pexels.</span>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón de acción flotante (Floating Action Button) -->
+<div class="fixed-action-btn">
+  <a class="btn-floating btn-large fab-vitalis" aria-label="Acciones rápidas"><i class="large material-icons">spa</i></a>
+  <ul>
+    <li><a class="btn-floating tooltipped" data-position="left" data-tooltip="Volver arriba" href="#top" aria-label="Volver arriba"><i class="material-icons">arrow_upward</i></a></li>
+    <li><a class="btn-floating tooltipped" data-position="left" data-tooltip="Agendar sesión de cortesía" href="contacto.html?motivo=clase#formulario" aria-label="Agendar sesión"><i class="material-icons">event</i></a></li>
+    <li><a class="btn-floating tooltipped" data-position="left" data-tooltip="Escríbenos" href="contacto.html#formulario" aria-label="Escríbenos"><i class="material-icons">mail</i></a></li>
+  </ul>
+</div>
+
+<!-- ===================== MODAL: INICIO DE SESIÓN ===================== -->
+<div id="modal-login" class="modal modal-vitalis" role="dialog" aria-labelledby="titulo-login">
+  <div class="modal-content">
+    <div class="row modal-grid">
+      <div class="col m5 modal-side">
+        <img src="img/login.jpg" alt="" aria-hidden="true">
+        <div class="modal-side-text">
+          <h3>Bienvenido de vuelta</h3>
+          <p>Ingresa para ver el listado de miembros y gestionar los registros.</p>
+        </div>
+      </div>
+      <div class="col s12 m7 modal-form">
+        <h4 id="titulo-login">Iniciar sesión</h4>
+        <p class="muted">Usa tu usuario o correo y tu contraseña.</p>
+
+        <form id="form-login" novalidate>
+          <div class="input-field">
+            <i class="material-icons prefix">person_outline</i>
+            <input id="login-usuario" type="text" autocomplete="username" required>
+            <label for="login-usuario">Usuario o correo</label>
+            <span class="helper-text" data-error=""></span>
+          </div>
+          <div class="input-field con-toggle">
+            <i class="material-icons prefix">lock_outline</i>
+            <input id="login-password" type="password" autocomplete="current-password" required>
+            <label for="login-password">Contraseña</label>
+            <button type="button" class="toggle-pass" data-target="login-password" aria-label="Mostrar contraseña"><i class="material-icons">visibility</i></button>
+            <span class="helper-text" data-error=""></span>
+          </div>
+          <p>
+            <label>
+              <input type="checkbox" class="filled-in" id="login-recordar">
+              <span>Recordarme en este equipo</span>
+            </label>
+          </p>
+          <div class="progress hide" id="login-progress"><div class="indeterminate"></div></div>
+          <div class="form-alert" id="login-alert" role="alert"></div>
+          <button type="submit" class="btn-large btn-vitalis btn-block waves-effect waves-light">Ingresar</button>
+        </form>
+
+        <div class="demo-cred"><i class="material-icons">info_outline</i><span>Usuario de prueba: <strong>admin</strong> · Contraseña: <strong>Vitalis2026*</strong></span></div>
+        <p class="login-links">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+      </div>
+    </div>
+  </div>
+  <a href="#!" class="modal-close modal-x" aria-label="Cerrar"><i class="material-icons">close</i></a>
+</div>
+
+<!-- JavaScript del framework (Materialize 1.0.0, no necesita jQuery) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<!-- Lógica propia del sitio -->
+<script src="js/funciones.js"></script>
+</body>
+</html>
